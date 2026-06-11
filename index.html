@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>りおんのすみか</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #09090b;
+      --bg2: #141419;
+      --border: rgba(255, 105, 180, 0.15);
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      
+      /* ネオンピンクのカラーパレット */
+      --pink-light: #fbcfe8;
+      --pink-mid: #f472b6;
+      --pink-pop: #ec4899;
+      --pink-glow: rgba(236, 72, 153, 0.3);
+      --pink-glow-intense: rgba(236, 72, 153, 0.6);
+      
+      --radius: 16px;
+    }
+    
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+      min-height: 100vh;
+      line-height: 1.7;
+      padding-bottom: 80px;
+    }
+
+    /* ヘッダー・リボンモチーフ */
+    header {
+      padding: 60px 24px 20px;
+      text-align: center;
+      position: relative;
+    }
+    
+    /* リボンアイコン風SVG */
+    .ribbon-icon {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 12px;
+      color: var(--pink-mid);
+      filter: drop-shadow(0 0 8px var(--pink-glow-intense));
+    }
+    
+    header h1 {
+      font-size: clamp(28px, 6vw, 38px);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fff;
+      text-shadow: 0 0 10px var(--pink-glow), 0 0 20px var(--pink-glow);
+    }
+    header h1 span {
+      color: var(--pink-light);
+    }
+    header p {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    /* リンクコンテナ */
+    .container {
+      max-width: 580px;
+      margin: 30px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* リットリンク風カード */
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    
+    /* ネオンホバーエフェクト */
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pink-mid);
+      box-shadow: 0 0 15px var(--pink-glow), 0 8px 30px rgba(236, 72, 153, 0.15);
+    }
+    
+    /* ロゴアイコン枠 */
+    .icon-wrapper {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(236, 72, 153, 0.08);
+      border: 1px solid rgba(236, 72, 153, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--pink-light);
+      transition: all 0.25s;
+    }
+    .card:hover .icon-wrapper {
+      background: rgba(236, 72, 153, 0.15);
+      color: #fff;
+      box-shadow: 0 0 10px var(--pink-glow);
+      border-color: var(--pink-mid);
+    }
+    .icon-wrapper svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* カードテキスト */
+    .card-info {
+      flex: 1;
+    }
+    .card h2 {
+      font-size: 17px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    
+    /* 矢印アイコン */
+    .arrow-icon {
+      color: var(--text-muted);
+      opacity: 0.4;
+      transition: all 0.25s;
+      flex-shrink: 0;
+    }
+    .card:hover .arrow-icon {
+      color: var(--pink-mid);
+      opacity: 1;
+      transform: translateX(3px);
+    }
+
+    /* レスポンシブ対応 */
+    @media (max-width: 480px) {
+      header { padding: 45px 16px 15px; }
+      .card { padding: 18px; gap: 14px; }
+      .icon-wrapper { width: 46px; height: 46px; }
+      .icon-wrapper svg { width: 22px; height: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <svg class="ribbon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 11c1.5-2.5 4-4.5 6.5-4.5A3.5 3.5 0 0 1 22 10c0 3.5-4.5 6.5-10 10-5.5-3.5-10-6.5-10-10a3.5 3.5 0 0 1 3.5-3.5c2.5 0 5 2.0 6.5 4.5z"/>
+    <path d="M12 11c.5 1 1.5 3 1.5 5 0 2.5-1 4.5-1.5 5.5"/>
+    <path d="M12 11c-.5 1-1.5 3-1.5 5 0 2.5 1 4.5 1.5 5.5"/>
+  </svg>
+  <h1>りおんのすみか</h1>
+  <p>莉音（りおん）の公式リンク集へようこそ🎀</p>
+</header>
+
+<div class="container">
+
+  <a class="card" href="https://x.com/ri0nm22" target="_blank" rel="noopener">
+    <div class="icon-wrapper">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <h2>X</h2>
+      <p class="card-desc">莉音の投稿がみれるよ！ぜひ、フォローしてね♪</p>
+    </div>
+    <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </a>
+
+  <a class="card" href="https://app.palmu.jp/users/b10f1ae9e3b042c7abcf" target="_blank" rel="noopener">
+    <div class="icon-wrapper">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+        <path d="M19 10v1a7 7 0 0 1-14 0v-1"/>
+        <line x1="12" x2="12" y1="19" y2="22"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <h2>Palmu</h2>
+      <p class="card-desc">ここで莉音は配信してる！見に来てくれたら歓迎するね♬</p>
+    </div>
+    <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </a>
+
+  <a class="card" href="https://www.amazon.co.jp/hz/wishlist/ls/30FTU064NA5WJ?ref_=wl_share" target="_blank" rel="noopener">
+    <div class="icon-wrapper">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" x2="21" y1="6" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <h2>欲しリス</h2>
+      <p class="card-desc">プレゼント貰えるととっても助かります🎁</p>
+    </div>
+    <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </a>
+
+</div>
+
+</body>
+</html>
